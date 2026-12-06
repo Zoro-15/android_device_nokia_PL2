@@ -60,3 +60,6 @@ PRODUCT_SHIPPING_API_LEVEL := 27
 
 # Vendor blobs
 $(call inherit-product, vendor/nokia/PL2/PL2-vendor.mk)
+
+# Prebuilt 6.18 kernel / optional early ramdisk firmware
+$(call inherit-product-if-exists, device/nokia/PL2-kernel/kernel.mk)

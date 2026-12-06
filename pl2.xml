@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Zoro-15
+  SPDX-License-Identifier: Apache-2.0
+
+  Nokia 6.1 (PL2 / sdm630), LineageOS 24.0 on the 6.18 hybrid kernel.
+  Pull into .repo/local_manifests/ of a lineage-24.0 checkout, then repo sync:
+    curl -sSL https://raw.githubusercontent.com/Zoro-15/android_device_nokia_PL2/lin24-6.18/pl2.xml -o .repo/local_manifests/pl2.xml
+
+  The ROM build exports UAPI headers from kernel/nokia/sdm630 while the
+  kernel image and modules are built externally (Rust support for ashmem.rs)
+  and staged via stage-kernel.sh (TARGET_FORCE_PREBUILT_KERNEL := true).
+-->
+<manifest>
+  <remote name="pl2-github" fetch="https://github.com" />
+
+  <!-- Nokia 6.1 (PL2) device, common, and proprietary vendor trees -->
+  <project path="device/nokia/PL2"
+           name="Zoro-15/android_device_nokia_PL2"
+           remote="pl2-github" revision="lin24-6.18" />
+  <project path="device/nokia/sdm660-common"
+           name="Zoro-15/android_device_nokia_sdm660-common"
+           remote="pl2-github" revision="lin24-6.18" />
+  <project path="vendor/nokia/PL2"
+           name="Zoro-15/proprietary_vendor_nokia_PL2"
+           remote="pl2-github" revision="lin24-6.18" />
+  <project path="vendor/nokia/sdm660-common"
+           name="Zoro-15/proprietary_vendor_nokia_sdm660-common"
+           remote="pl2-github" revision="lin24-6.18" />
+
+  <!-- Kernel source kept for UAPI headers (Image.gz-dtb + modules built in CI) -->
+  <project path="kernel/nokia/sdm630"
+           name="Zoro-15/android_kernel_nokia_sdm630-mainline"
+           remote="pl2-github" revision="lin24-6.18" clone-depth="1" />
+
+  <!-- Samsung SLSI NFC HAL (dual-SKU PL2 support alongside NXP) -->
+  <project path="hardware/samsung_slsi/nfc"
+           name="LineageOS/android_hardware_samsung_slsi_nfc"
+           remote="pl2-github" revision="lineage-24.0" />
+
+  <!-- Qualcomm CAF sdm660 HALs and legacy-um sepolicy -->
+  <remove-project name="LineageOS/android_hardware_qcom_audio"
+                  path="hardware/qcom-caf/sdm660/audio" optional="true" />
+  <project path="hardware/qcom-caf/sdm660/audio"
+           name="LineageOS/android_hardware_qcom_audio"
+           groups="qcom,sdm660"
+           remote="pl2-github" revision="lineage-24.0-caf-sdm660" />
+
+  <remove-project name="LineageOS/android_hardware_qcom_display"
+                  path="hardware/qcom-caf/sdm660/display" optional="true" />
+  <project path="hardware/qcom-caf/sdm660/display"
+           name="LineageOS/android_hardware_qcom_display"
+           groups="qcom,sdm660"
+           remote="pl2-github" revision="lineage-24.0-caf-sdm660" />
+
+  <remove-project name="LineageOS/android_hardware_qcom_media"
+                  path="hardware/qcom-caf/sdm660/media" optional="true" />
+  <project path="hardware/qcom-caf/sdm660/media"
+           name="LineageOS/android_hardware_qcom_media"
+           groups="qcom,sdm660"
+           remote="pl2-github" revision="lineage-24.0-caf-sdm660" />
+
+  <remove-project name="LineageOS/android_device_qcom_sepolicy"
+                  path="device/qcom/sepolicy-legacy-um" optional="true" />
+  <project path="device/qcom/sepolicy-legacy-um"
+           name="LineageOS/android_device_qcom_sepolicy"
+           groups="qcom,sdm660"
+           remote="pl2-github" revision="lineage-24.0-legacy-um" />
+</manifest>
