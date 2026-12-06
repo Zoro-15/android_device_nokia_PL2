@@ -3,13 +3,13 @@
   SPDX-FileCopyrightText: 2026 Zoro-15
   SPDX-License-Identifier: Apache-2.0
 
-  Nokia 6.1 (PL2 / sdm630), LineageOS 24.0 on the 6.18 hybrid kernel.
+  Nokia 6.1 (PL2 / sdm630), LineageOS 24.0 on the 6.18 mainline/KGSL kernel.
   Pull into .repo/local_manifests/ of a lineage-24.0 checkout, then repo sync:
     curl -sSL https://raw.githubusercontent.com/Zoro-15/android_device_nokia_PL2/lin24-6.18/pl2.xml -o .repo/local_manifests/pl2.xml
 
   The ROM build exports UAPI headers from kernel/nokia/sdm630 while the
-  kernel image and modules are built externally (Rust support for ashmem.rs)
-  and staged via stage-kernel.sh (TARGET_FORCE_PREBUILT_KERNEL := true).
+  kernel image and modules are built externally (CI) and staged via
+  stage-kernel.sh (TARGET_FORCE_PREBUILT_KERNEL := true).
 -->
 <manifest>
   <remote name="pl2-github" fetch="https://github.com" />
@@ -31,7 +31,7 @@
   <!-- Kernel source kept for UAPI headers (Image.gz-dtb + modules built in CI) -->
   <project path="kernel/nokia/sdm630"
            name="Zoro-15/android_kernel_nokia_sdm630-mainline"
-           remote="pl2-github" revision="lin24-6.18" clone-depth="1" />
+           remote="pl2-github" revision="qcom-sdm660-6.18.y-android" clone-depth="1" />
 
   <!-- Samsung SLSI NFC HAL (dual-SKU PL2 support alongside NXP) -->
   <project path="hardware/samsung_slsi/nfc"
