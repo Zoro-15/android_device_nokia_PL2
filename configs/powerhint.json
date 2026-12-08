@@ -92,45 +92,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "GPUBusMaxFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,gpubw/max_freq",
-      "Values": [
-        "5161",
-        "4943",
-        "3879",
-        "2929",
-        "2597",
-        "2086",
-        "1571",
-        "1144",
-        "762",
-        "572",
-        "381",
-        "0"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "GPUBusMinFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,gpubw/min_freq",
-      "Values": [
-        "5161",
-        "4943",
-        "3879",
-        "2929",
-        "2597",
-        "2086",
-        "1571",
-        "1144",
-        "762",
-        "572",
-        "381",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
       "Name": "GPUForceRailOn",
       "Path": "/sys/class/kgsl/kgsl-3d0/force_rail_on",
       "Values": [
@@ -166,43 +127,18 @@
         "1",
         "0"
       ],
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBWMaxFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/max_freq",
+      "Name": "ForegroundUclampMin",
+      "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
       "Values": [
-        "5161",
-        "4943",
-        "3879",
-        "2929",
-        "2597",
-        "2086",
-        "1571",
-        "1144",
-        "762",
-        "572",
-        "381"
+        "5",
+        "1",
+        "0"
       ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUBWMinFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,cpu-cpu-ddr-bw/min_freq",
-      "Values": [
-        "5161",
-        "4943",
-        "3879",
-        "2929",
-        "2597",
-        "2086",
-        "1571",
-        "1144",
-        "762",
-        "572",
-        "381"
-      ],
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -308,9 +244,9 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "CPUBWMinFreq",
+      "Node": "ForegroundUclampMin",
       "Duration": 1000,
-      "Value": "2929"
+      "Value": "1"
     },
     {
       "PowerHint": "INTERACTION",
@@ -350,9 +286,9 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "CPUBWMinFreq",
+      "Node": "ForegroundUclampMin",
       "Duration": 3000,
-      "Value": "5161"
+      "Value": "5"
     },
     {
       "PowerHint": "LAUNCH",
@@ -377,12 +313,6 @@
       "Node": "GPUMinFreq",
       "Duration": 3000,
       "Value": "588000000"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "GPUBusMinFreq",
-      "Duration": 3000,
-      "Value": "3879"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -413,18 +343,6 @@
       "Node": "GPUMaxFreq",
       "Duration": 0,
       "Value": "700000000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "GPUBusMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUBWMinFreq",
-      "Duration": 0,
-      "Value": "5161"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
@@ -461,18 +379,6 @@
       "Node": "GPUMinFreq",
       "Duration": 0,
       "Value": "700000000"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "GPUBusMinFreq",
-      "Duration": 0,
-      "Value": "5161"
-    },
-    {
-      "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPUBWMinFreq",
-      "Duration": 0,
-      "Value": "5161"
     },
     {
       "PowerHint": "DOUBLE_TAP_TO_WAKE",
