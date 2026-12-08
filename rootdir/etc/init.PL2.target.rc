@@ -39,6 +39,19 @@ on property:sys.boot_completed=1
          -exec /vendor/bin/toybox_vendor setfattr -x security.sehash {} \;
     restorecon_recursive /data/system/users/
 
+on property:vendor.powerhal.init=1
+    # Override cpusets for SDM630 inverted cluster (0-3 Big @ 2.2GHz, 4-7 Little @ 1.8GHz)
+    # Triggered after init.target.rc sets vendor.powerhal.init=1 to avoid boot_completed race
+    # Allow system-background (SurfaceFlinger, RenderEngine, HWC) on Big cores 0-1 + Little 4-7
+    write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/background/cpus 4-7
+    write /dev/cpuset/system-background/cpus 0-1,4-7
+    write /dev/cpuset/restricted/cpus 4-7
+
+    # Prefer Big/responsive scheduling for top-app via UCLAMP on 6.18
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+
 on property:ro.boot.simslot=1
     setprop persist.radio.multisim.config ss
 
